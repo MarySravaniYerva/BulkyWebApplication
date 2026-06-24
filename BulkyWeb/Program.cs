@@ -1,8 +1,11 @@
+using BulkyWeb.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
-
+builder.Services.AddDbContext<BulkyAppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("BulkyConnectionString")));
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
