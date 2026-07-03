@@ -15,6 +15,83 @@ namespace BulkyWeb.Controllers
         {
             List<Category> listCategories = _dbContext.Categories.ToList();
             return View(listCategories);
-        }     
+        }
+        public IActionResult CreateCategory()
+        {
+            return View();
+        }
+        [HttpPost]
+        public IActionResult CreateCategory(Category category)
+        {
+            if (category != null && category.Name == Convert.ToString(category.DisplayOrder)) 
+            {
+                ModelState.AddModelError("Name", "The display order cannot exactly match with the Name");
+            } 
+            if (category != null && category.Name.ToLower() == "test") 
+            {
+                ModelState.AddModelError("", "The name cannot be test");
+            } 
+            if (ModelState.IsValid)
+            {
+                _dbContext.Categories.Add(category);
+                _dbContext.SaveChanges();
+                TempData["success"] = "Category created successfully";
+                return RedirectToAction("Index", "Category");
+            }
+            return View();
+        }
+        public IActionResult EditCategory(int? id)
+        {
+            if (id == null || id == 0)
+            {
+                return NotFound();
+            }
+            Category? category = _dbContext.Categories.Find(id);
+            Category? category1 = _dbContext.Categories.FirstOrDefault(x => x.CategoryId == id);
+            Category? category2 = _dbContext.Categories.Where(x => x.CategoryId == id).FirstOrDefault();
+            if (category == null)
+            {
+                return NotFound();
+            }
+            return View(category);
+        }
+        [HttpPost]
+        public IActionResult EditCategory(Category category)
+        {
+            if (ModelState.IsValid)
+            {
+                _dbContext.Categories.Update(category);
+                _dbContext.SaveChanges();
+                TempData["success"] = "Category updated successfully";
+                return RedirectToAction("Index", "Category");
+            }
+            return View();
+        }
+        public IActionResult DeleteCategory(int? id)
+        {
+            if (id == null || id == 0)
+            {
+                return NotFound();
+            }
+            Category? category = _dbContext.Categories.Find(id);
+            if (category == null)
+            {
+                return NotFound();
+            }
+            return View(category);
+        }
+        [HttpPost, ActionName("DeleteCategory")]
+        public IActionResult DeleteCategoryData(int? id)
+        {
+            Category? category = _dbContext.Categories.Find(id);
+            if (category == null)
+            {
+                return NotFound();
+            }
+            _dbContext.Categories.Remove(category);
+            _dbContext.SaveChanges();
+            TempData["success"] = "Category deleted successfully";
+            return RedirectToAction("Index", "Category");
+        }
     }
 }
