@@ -5,7 +5,11 @@ VisualStudioVersion = 17.14.36811.4
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BulkyWeb", "BulkyWeb\BulkyWeb.csproj", "{DED9A496-FC23-4B9D-AEA0-C6D484405164}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BulkyWebRazor_Temp", "BulkyWebRazor_Temp\BulkyWebRazor_Temp.csproj", "{EB87A424-63A7-4FB6-BC5F-6F2E4461B271}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bulky.DataAccess", "Bulky.DataAccess\Bulky.DataAccess.csproj", "{25936318-3AD4-4FDF-A44D-F87013C268B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bulky.Models", "Bulky.Models\Bulky.Models.csproj", "{E8CA4E11-D2A7-4B77-AF1B-96643F61D51F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bulky.Utility", "Bulky.Utility\Bulky.Utility.csproj", "{19AED3AD-39F1-401C-BC64-EAD909B31A74}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -17,10 +21,18 @@ Global
 		{DED9A496-FC23-4B9D-AEA0-C6D484405164}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DED9A496-FC23-4B9D-AEA0-C6D484405164}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DED9A496-FC23-4B9D-AEA0-C6D484405164}.Release|Any CPU.Build.0 = Release|Any CPU
-		{EB87A424-63A7-4FB6-BC5F-6F2E4461B271}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{EB87A424-63A7-4FB6-BC5F-6F2E4461B271}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{EB87A424-63A7-4FB6-BC5F-6F2E4461B271}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{EB87A424-63A7-4FB6-BC5F-6F2E4461B271}.Release|Any CPU.Build.0 = Release|Any CPU
+		{25936318-3AD4-4FDF-A44D-F87013C268B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{25936318-3AD4-4FDF-A44D-F87013C268B5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{25936318-3AD4-4FDF-A44D-F87013C268B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{25936318-3AD4-4FDF-A44D-F87013C268B5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8CA4E11-D2A7-4B77-AF1B-96643F61D51F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8CA4E11-D2A7-4B77-AF1B-96643F61D51F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8CA4E11-D2A7-4B77-AF1B-96643F61D51F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8CA4E11-D2A7-4B77-AF1B-96643F61D51F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{19AED3AD-39F1-401C-BC64-EAD909B31A74}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{19AED3AD-39F1-401C-BC64-EAD909B31A74}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19AED3AD-39F1-401C-BC64-EAD909B31A74}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{19AED3AD-39F1-401C-BC64-EAD909B31A74}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
