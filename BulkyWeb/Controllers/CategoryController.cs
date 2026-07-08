@@ -1,4 +1,6 @@
 ﻿using Bulky.DataAccess.Data;
+using Bulky.DataAccess.Repository;
+using Bulky.DataAccess.Repository.IRepository;
 using Bulky.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,14 +8,16 @@ namespace BulkyWeb.Controllers
 {
     public class CategoryController : Controller
     {
-        private readonly BulkyAppDbContext _dbContext;
-        public CategoryController(BulkyAppDbContext dbContext)
+        //private readonly ICategoryRepository _categoryRepository;
+        private readonly IUnitOfWork _unitOfWork;
+        public CategoryController(IUnitOfWork unitOfWork)
         {
-            _dbContext = dbContext;             
+            _unitOfWork = unitOfWork;
         }
         public IActionResult Index()
         {
-            List<Category> listCategories = _dbContext.Categories.ToList();
+            //List<Category> listCategories = _categoryRepository.GetAll().ToList();
+            List<Category> listCategories = _unitOfWork.CategoryRepository.GetAll().ToList();
             return View(listCategories);
         }
         public IActionResult CreateCategory()
@@ -33,8 +37,8 @@ namespace BulkyWeb.Controllers
             } 
             if (ModelState.IsValid)
             {
-                _dbContext.Categories.Add(category);
-                _dbContext.SaveChanges();
+                _unitOfWork.CategoryRepository.Add(category);
+                _unitOfWork.Save();
                 TempData["success"] = "Category created successfully";
                 return RedirectToAction("Index", "Category");
             }
@@ -46,9 +50,11 @@ namespace BulkyWeb.Controllers
             {
                 return NotFound();
             }
-            Category? category = _dbContext.Categories.Find(id);
-            Category? category1 = _dbContext.Categories.FirstOrDefault(x => x.CategoryId == id);
-            Category? category2 = _dbContext.Categories.Where(x => x.CategoryId == id).FirstOrDefault();
+            Category? category = _unitOfWork.CategoryRepository.Get(x => x.CategoryId == id);
+
+            //Category? category = _dbContext.Categories.Find(id);
+            //Category? category1 = _dbContext.Categories.FirstOrDefault(x => x.CategoryId == id);
+            //Category? category2 = _dbContext.Categories.Where(x => x.CategoryId == id).FirstOrDefault();
             if (category == null)
             {
                 return NotFound();
@@ -60,8 +66,8 @@ namespace BulkyWeb.Controllers
         {
             if (ModelState.IsValid)
             {
-                _dbContext.Categories.Update(category);
-                _dbContext.SaveChanges();
+                _unitOfWork.CategoryRepository.Update(category);
+                _unitOfWork.Save();
                 TempData["success"] = "Category updated successfully";
                 return RedirectToAction("Index", "Category");
             }
@@ -73,7 +79,8 @@ namespace BulkyWeb.Controllers
             {
                 return NotFound();
             }
-            Category? category = _dbContext.Categories.Find(id);
+            Category? category = _unitOfWork.CategoryRepository.Get(x => x.CategoryId == id);
+            //Category? category = _dbContext.Categories.Find(id);
             if (category == null)
             {
                 return NotFound();
@@ -83,13 +90,14 @@ namespace BulkyWeb.Controllers
         [HttpPost, ActionName("DeleteCategory")]
         public IActionResult DeleteCategoryData(int? id)
         {
-            Category? category = _dbContext.Categories.Find(id);
+            Category? category = _unitOfWork.CategoryRepository.Get(x => x.CategoryId == id);
+            //Category? category = _dbContext.Categories.Find(id);
             if (category == null)
             {
                 return NotFound();
             }
-            _dbContext.Categories.Remove(category);
-            _dbContext.SaveChanges();
+            _unitOfWork.CategoryRepository.Remove(category);
+            _unitOfWork.Save();
             TempData["success"] = "Category deleted successfully";
             return RedirectToAction("Index", "Category");
         }
