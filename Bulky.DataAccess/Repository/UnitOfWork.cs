@@ -12,10 +12,12 @@ namespace Bulky.DataAccess.Repository
     {
         private readonly BulkyAppDbContext _dbContext;
         public ICategoryRepository CategoryRepository { get; private set; }
+        public IProductRepository ProductRepository { get; private set; }
         public UnitOfWork(BulkyAppDbContext dbContext)
         {
             _dbContext = dbContext;
             CategoryRepository = new CategoryRepository(_dbContext);
+            ProductRepository = new ProductRepository(_dbContext);
         }
 
         public void Save()
