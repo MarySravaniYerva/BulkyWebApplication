@@ -13,7 +13,7 @@
             <div class="col-6">
             </div>
             <div class="col-6 text-end">
-                <a asp-controller="Product" asp-action="CreateProduct" class="btn btn-primary">
+                <a asp-controller="Product" asp-action="UpsertProduct" class="btn btn-primary">
                     <i class="bi bi-plus-circle"></i> Create New Product
                 </a>
             </div>
@@ -59,10 +59,11 @@
                             @obj.Author
                         </td>
                         <td>
+                            @obj.Category.Name
                         </td>
                         <td>
                             <div class="w-75 btn-group" role="group">
-                                <a asp-controller="Product" asp-action="EditProduct" asp-route-id="@obj.ProductId" class="btn btn-primary mx-2">
+                                <a asp-controller="Product" asp-action="UpsertProduct" asp-route-id="@obj.ProductId" class="btn btn-primary mx-2">
                                     <i class="bi bi-pencil-square"></i> Edit
                                 </a>
                                 <a asp-controller="Product" asp-action="DeleteProduct" asp-route-id="@obj.ProductId" class="btn btn-danger mx-2">

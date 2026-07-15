@@ -19,7 +19,27 @@ namespace Bulky.DataAccess.Repository
         }        
         public void Update(Product product)
         {
-            _dbContext.Update(product);
+            if (product != null)
+            {
+                var objFromDb = _dbContext.Products.FirstOrDefault(x => x.ProductId == product.ProductId);
+                if (objFromDb != null)
+                {
+                    objFromDb.Title = product.Title;
+                    objFromDb.ISBN = product.ISBN;
+                    objFromDb.Description = product.Description;
+                    objFromDb.Author = product.Author;
+                    objFromDb.Price = product.Price;
+                    objFromDb.Price50 = product.Price50;
+                    objFromDb.Price100 = product.Price100;
+                    objFromDb.ListPrice = product.ListPrice;
+                    objFromDb.CategoryId = product.CategoryId;
+                    if (product.ImageUrl != null)
+                    {
+                        objFromDb.ImageUrl = product.ImageUrl;
+                    }
+                }
+            }
+
         }
     }
 }
