@@ -3,6 +3,7 @@ using Bulky.Models;
 using Bulky.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Threading.Tasks.Dataflow;
 
 namespace BulkyWeb.Areas.Admin.Controllers
 {
@@ -89,65 +90,30 @@ namespace BulkyWeb.Areas.Admin.Controllers
                 return View(productVM);
             }
         }
-        //public IActionResult EditProduct(int? id)
-        //{
-        //    if (id == null || id == 0)
-        //    {
-        //        return NotFound();
-        //    }
-        //    Product? product = _unitOfWork.ProductRepository.Get(x => x.ProductId == id);
-
-        //    if (product == null)
-        //    {
-        //        return NotFound();
-        //    }
-        //    return View(product);
-        //}
-        //[HttpPost]
-        //public IActionResult EditProduct(Product product)
-        //{
-        //    if (ModelState.IsValid)
-        //    {
-        //        _unitOfWork.ProductRepository.Update(product);
-        //        _unitOfWork.Save();
-        //        TempData["success"] = "Product updated successfully";
-        //        return RedirectToAction("Index", "Product");
-        //    }
-        //    return View();
-        //}
-        public IActionResult DeleteProduct(int? id)
-        {
-            if (id == null || id == 0)
-            {
-                return NotFound();
-            }
-            Product? product = _unitOfWork.ProductRepository.Get(x => x.ProductId == id);
-            if (product == null)
-            {
-                return NotFound();
-            }
-            return View(product);
-        }
-        [HttpPost, ActionName("DeleteProduct")]
-        public IActionResult DeleteProductData(int? id)
-        {
-            Product? product = _unitOfWork.ProductRepository.Get(x => x.ProductId == id);
-            if (product == null)
-            {
-                return NotFound();
-            }
-            _unitOfWork.ProductRepository.Remove(product);
-            _unitOfWork.Save();
-            TempData["success"] = "Product deleted successfully";
-            return RedirectToAction("Index", "Product");
-        }
-
         #region API Calls
         [HttpGet]
         public IActionResult GetAll()
         {
             List<Product> listProducts = _unitOfWork.ProductRepository.GetAll(includeProperties: "Category").ToList();
             return Json(new {data = listProducts});
+        }
+        [HttpDelete]
+        public IActionResult Delete(int? id)
+        {
+            Product? product = _unitOfWork.ProductRepository.Get(x => x.ProductId == id);
+            if (product == null)
+            {
+                return Json(new { success = false, message = "Error while deleting" });
+            }
+            string oldImageUrl = Path.Combine(_webHostEnvironment.WebRootPath, product.ImageUrl.TrimStart('\\'));
+            if (System.IO.File.Exists(oldImageUrl))
+            {
+                System.IO.File.Delete(oldImageUrl);
+            }
+            _unitOfWork.ProductRepository.Remove(product);
+            _unitOfWork.Save();
+
+            return Json(new { success = true, message = "Deleted Successfully" });
         }
         #endregion
     }
