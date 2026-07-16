@@ -11,8 +11,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bulky.Models", "Bulky.Model
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Bulky.Utility", "Bulky.Utility\Bulky.Utility.csproj", "{19AED3AD-39F1-401C-BC64-EAD909B31A74}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DI_Service_Lifetime", "DI_Service_Lifetime\DI_Service_Lifetime.csproj", "{209D1707-9840-44DC-9C62-BCFA788338BE}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,10 +33,6 @@ Global
 		{19AED3AD-39F1-401C-BC64-EAD909B31A74}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{19AED3AD-39F1-401C-BC64-EAD909B31A74}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{19AED3AD-39F1-401C-BC64-EAD909B31A74}.Release|Any CPU.Build.0 = Release|Any CPU
-		{209D1707-9840-44DC-9C62-BCFA788338BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{209D1707-9840-44DC-9C62-BCFA788338BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{209D1707-9840-44DC-9C62-BCFA788338BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{209D1707-9840-44DC-9C62-BCFA788338BE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
