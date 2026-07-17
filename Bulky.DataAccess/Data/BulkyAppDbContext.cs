@@ -1,9 +1,11 @@
 ﻿using Bulky.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Bulky.DataAccess.Data
 {
-    public class BulkyAppDbContext : DbContext
+    public class BulkyAppDbContext : IdentityDbContext<IdentityUser>
     {
         public BulkyAppDbContext(DbContextOptions<BulkyAppDbContext> options) : base(options)
         {
@@ -11,13 +13,23 @@ namespace Bulky.DataAccess.Data
         }
         public DbSet<Category>  Categories { get; set; }
         public DbSet<Product>  Products { get; set; }
+        public DbSet<Company>  Companies { get; set; }
+        public DbSet<ApplicationUser> ApplicationUsers { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
             modelBuilder.Entity<Category>().HasData(
                 new Category { CategoryId = 1, Name = "Action", DisplayOrder = 1 },
                 new Category { CategoryId = 2, Name = "SciFic", DisplayOrder = 2 },
                 new Category { CategoryId = 3, Name = "History", DisplayOrder = 3 }
+                );
+
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Company>().HasData(
+                new Company { CompanyId = 1, Name = "Tech Solution", StreetAddress = "123 Tech Sr", City = "Tech City", State = "IL",PostalCode="12121", PhoneNumber = "7865260189" },
+                new Company { CompanyId = 2, Name = "Vivid Books", StreetAddress = "999 Vid St", City = "Vid City", State = "IL", PostalCode = "88789", PhoneNumber = "8719012378" },
+                new Company { CompanyId = 3, Name = "Readers Club", StreetAddress = "999 Main St", City = "Lala Land", State = "NY", PostalCode = "76433",PhoneNumber = "9134258091" }
                 );
 
             modelBuilder.Entity<Product>().HasData(
