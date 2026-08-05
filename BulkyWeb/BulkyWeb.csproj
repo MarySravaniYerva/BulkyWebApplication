@@ -28,6 +28,7 @@
     </PackageReference>
     <PackageReference Include="NuGet.Packaging" Version="7.6.0" />
     <PackageReference Include="NuGet.Protocol" Version="7.6.0" />
+    <PackageReference Include="Stripe.net" Version="52.1.1" />
   </ItemGroup>
 
   <ItemGroup>
